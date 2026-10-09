@@ -62,10 +62,23 @@ CacaPalavras-dev/
 │   ├── main.py
 │   ├── requirements.txt
 │   └── Dockerfile
-└── frontend/
-    ├── index.html
-    ├── script.js
-    └── style.css
+│── frontend/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+└── docs/
+    ├── banco_de_dados/
+    │   └── modelo_logico.jpg
+    ├── diagrama/
+    │   └── Diagrama de Casos de Uso - WordHunt.pdf
+    ├── prototipo/
+    │   └── Telas_WordHunt.pdf
+    ├── regras_de_negocio
+    │   └── Regras de Negócio - WordHunt.pdf
+    ├── para_teste/
+    │   └── teste - dicas e respostas.txt
+    ├── Manual de Desenvolvedor.md
+    └── Manual do Usuário.md
 ```
 
 O Dockerfile do backend parte de `python:3.10-slim`, instala o `requirements.txt`, copia o `main.py` e sobe o Uvicorn na porta 8000.
@@ -75,8 +88,8 @@ O Dockerfile do backend parte de `python:3.10-slim`, instala o `requirements.txt
 **Pré-requisitos:** Docker Desktop (Windows/Mac) ou Docker Engine com Compose (Linux), aberto e com "Engine running". E Git. Não precisa instalar Python nem Postgres.
 
 ```bash
-git clone <https://github.com/marceloareas/CacaPalavras.git>
-cd CacaPalavras-dev
+git clone -b dev https://github.com/marceloareas/CacaPalavras.git
+cd CacaPalavras
 docker compose up --build
 ```
 
@@ -95,7 +108,7 @@ Para parar: `Ctrl+C` ou `docker compose down` (os jogos continuam salvos no volu
 | Mudou `main.py` ou `requirements.txt` | `docker compose up --build` |
 | Mudou `init.sql` ou `docker-compose.yml`, ou quer o banco limpo | `docker compose down -v` e depois `docker compose up --build` |
 
-> Obs: O `-v` apaga o volume: **todos os jogos salvos localmente somem**. Isso é necessário porque o `init.sql` só roda quando o banco é criado do zero. Depois de um `git pull`, o README recomenda sempre fazer `down -v` + `up --build`.
+> Obs: O -v apaga o volume do banco, então todos os jogos salvos localmente somem. Use-o só quando o init.sql mudar (ele só roda quando o banco é criado do zero), quando mudar usuário, senha ou nome do banco no docker-compose.yml (essas variáveis só valem na criação do banco) ou quando quiser voltar ao banco limpo. Depois de um git pull, em geral basta docker compose up --build. Use down -v só se o pull tiver alterado o init.sql.
 
 Para entrar no banco: `docker exec -it wordhunt_db psql -U admin -d wordhunt` (a porta 5432 também está aberta no host).
 
@@ -267,7 +280,7 @@ Se for subir em outro lugar: o `API_URL` está fixo em `localhost`, as credencia
 - **RN09** diz máximo de 25 palavras. Hoje o sistema limita por dificuldade (15, 20 ou 25).
 - **RN05** fala em filtrar por professor, disciplina e assunto. O diagrama de casos de uso mostra filtrar por dificuldade e por tema.
 - **UC-02** está na lista de casos de uso mas não no diagrama desenhado.
-- A **pontuação** (valor de acerto e erro) não está definida. O protótipo mostramos "Score: 5" e "Score: -5" só como exemplo.
+- A **pontuação** (valor de acerto e erro) não está definida. O protótipo mostra "Score: 5" e "Score: -5" só como exemplo.
 
 **A melhorar:** a API não tem autenticação (qualquer requisição altera ou exclui qualquer jogo); a **RN07** é checada só no frontend (ignorando maiúsculas/minúsculas), e o banco só impede repetir a trinca exata disciplina + assunto + dificuldade.
 
