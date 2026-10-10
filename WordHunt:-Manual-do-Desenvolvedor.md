@@ -154,7 +154,7 @@ erDiagram
 - As FKs não têm `ON DELETE CASCADE`, por isso o endpoint de excluir jogo apaga o histórico antes.
 - **Não existem tabelas de Disciplina nem de Assunto**: são colunas de texto, e as sugestões vêm de `SELECT DISTINCT`. Uma disciplina só "existe" depois que um jogo dela é salvo.
 - `Partida_Historico` existe, mas nenhum endpoint usa ela ainda (só o de excluir jogo limpa os registros).
-- `id_ludica` é um `SERIAL` (gerado pelo banco). O `init.sql` cadastra dois usuários de teste: *Prof. João* (Professor) e *Aluno Maria* (Aluno).
+- `id_ludica` é um `SERIAL` (gerado pelo banco). O `init.sql` cadastra dois usuários de teste: *Prof. Clara* (Professor) e *Aluno Kaio* (Aluno).
 
 **Formato dos JSONB.** `perguntas_respostas` é uma lista como `[{"pergunta": "Onde tomamos café?", "resposta": "Xícara"}]` (guardada como o professor digitou, com acento). `matriz_letras` é uma lista de listas de letras maiúsculas sem acento (15 linhas por 17, 21 ou 25 colunas).
 
